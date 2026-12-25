@@ -65,7 +65,7 @@ class Student{
         System.out.println("Final Grade: "+getGrade());
     }
 }
-public class PS1 {
+public class StudentResultManagement {
     public static void main(String args[]){
         Scanner sc = new Scanner(System.in);
         int n, rollno, m1,m2,m3;
