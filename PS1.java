@@ -72,6 +72,7 @@ public class PS1 {
         String name;
         System.out.println("Enter number of students: ");
         n = sc.nextInt();
+        Student[] students = new Student[n];
         for(int i=0; i<n; i++){
             System.out.println("Enter name of student"+(i+1)+": ");
             sc.nextLine();
@@ -82,8 +83,24 @@ public class PS1 {
             m1 = sc.nextInt();
             m2 = sc.nextInt();
             m3 = sc.nextInt();
-            Student s = new Student(name, rollno, m1, m2, m3);
+            students[i] = new Student(name, rollno, m1, m2, m3);
+        }
+
+        System.out.println("Results");
+        double avg = 0;
+        int index = 0;
+        for(int i=0; i<n; i++){
+            Student s = students[i];
+            double ind_avg = s.getAverage();
+            if(avg > ind_avg){
+                avg = ind_avg;
+                index = i;
+            }
             s.getResult();
         }
+
+        System.out.println("Student with highest average is: ");
+        students[index].getResult();
+        sc.close();
     }
 }
